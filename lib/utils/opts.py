@@ -23,7 +23,7 @@ class opts(object):
         self.parser = argparse.ArgumentParser()
         # basic experiment setting
         self.parser.add_argument('--model_name', default='ST_DualFreq',
-                                 help='name of the model. ST_DualFreq | DSFNet_with_Static (legacy alias)  |  DSFNet_with_Dynamic  |  DSFNet')
+                                 help='name of the model: ST_DualFreq | DSFNet_with_Static (legacy alias)')
         self.parser.add_argument('--load_model', default='',
                                  help='path to pretrained model')
         self.parser.add_argument('--resume', type=str2bool, nargs="?", const=True, default=False,

@@ -1,8 +1,21 @@
 # Dataset layout
 
-Obtain data and permission from the original dataset providers. Dataset files,
-annotations and split manifests are not supplied in this snapshot. The layout
-below follows the current loaders, not a new definition of a public benchmark.
+## Data source and download
+
+We use the dataset resources provided through the
+[HiEUM project](https://github.com/ChaoXiao12/Moving-object-detection-in-satellite-videos-HiEUM),
+which accompanies *Highly Efficient and Unsupervised Framework for Moving Object
+Detection in Satellite Videos*. Download the data using the dataset link in that
+project's README. Its currently listed mirror is
+[Baidu Netdisk](https://pan.baidu.com/s/16a2NmJuWeZ4Ywn0MKiF6Vg?pwd=s662), with
+extraction code `s662`. If the mirror changes, consult the HiEUM README for the
+maintainers' current link.
+
+Dataset files are hosted by the original providers and are not redistributed in
+this repository. Retain their annotations and sequence splits, and follow the
+providers' access and usage terms. The directory layouts below describe the
+paths expected by this implementation; they do not define a new benchmark or
+change the dataset annotations.
 
 ## VISO / DSFNet-preprocessed data
 
@@ -22,9 +35,9 @@ The training loader is `lib/dataset/coco_rsdata.py`; inference uses `coco.py`.
 They expect COCO-format image/annotation records for a single foreground class.
 XML annotations are used by the VISO fixed-threshold evaluator. MAT files must
 have corresponding sequence folders and frame stems. Do not substitute another
-VISO preprocessing/split without recording the change. The official source paper,
-provider links and exact training/validation/test manifests still need to be
-confirmed for this release. The upstream README contains its original VISO link.
+VISO preprocessing/split without recording the change. We follow the
+re-annotated vehicle-detection resources associated with HiEUM; use the
+provider's data and annotations from the download entry above.
 
 ## SatMTB
 

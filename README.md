@@ -4,12 +4,11 @@ Research code for moving object detection in satellite videos, built on DSFNet.
 The implementation includes High-Frequency Perception (HFP), Temporal Spectral
 Gating (TSG), and Temporal Difference Convolution (TDC).
 
-**Snapshot status:** this is a cleaned development snapshot. The current code
-uses weighted Focal Loss (positive term multiplied by 1.5) and L1 size/offset
-regression. VISO training uses an NWD-derived lower bound on the IoU Gaussian
-radius; SatMTB training still uses the IoU radius. Matching final checkpoints
-and end-to-end reproduction have not been verified. See
-[release status](docs/RELEASE_STATUS.md) and [model structure](docs/MODELS.md).
+This repository provides the network implementation, training and inference
+scripts, and evaluation tools. **Pretrained ST-DualFreq weights will be released
+in this repository at a later date.** See [release status](docs/RELEASE_STATUS.md)
+for the current validation scope and [model structure](docs/MODELS.md) for the
+implementation and supervision settings.
 
 ## Structure
 
@@ -34,7 +33,10 @@ All commands below run from the repository root. `ST_DualFreq` and `DSFNet_with_
 the same implementation; `ST_DualFreq` is the default and the old name remains
 a compatible alias. Checkpoint parameter names are preserved. The default output
 folder now uses `ST_DualFreq`; use the legacy name to keep the old folder naming.
-DSFNet remains available with `--model_name DSFNet`.
+The maintained registry supports `ST_DualFreq` and its legacy
+`DSFNet_with_Static` alias. Baseline implementations are not bundled; consult
+the [original DSFNet project](https://github.com/ChaoXiao12/Moving-object-detection-DSFNet)
+for the baseline code.
 
 ## Setup
 
@@ -44,6 +46,19 @@ as described in [datasets](docs/DATASETS.md). No dataset or trained checkpoint i
 included in this repository. The current backbone initializer requires the
 ImageNet DLA-34 file at `checkpoints/dla34-ba72cf86.pth` (relative to the repo
 root), including before loading a detector checkpoint. See [models](docs/MODELS.md).
+
+## Datasets and pretrained weights
+
+We use the dataset resources provided through the
+[HiEUM project](https://github.com/ChaoXiao12/Moving-object-detection-in-satellite-videos-HiEUM).
+Please follow its README's dataset download link. The currently listed dataset
+mirror is [Baidu Netdisk](https://pan.baidu.com/s/16a2NmJuWeZ4Ywn0MKiF6Vg?pwd=s662)
+(extraction code: `s662`). See [dataset layout](docs/DATASETS.md) for the VISO and
+SatMTB paths expected by this implementation. Dataset files are not redistributed
+in this repository.
+
+Our trained ST-DualFreq weights will be published here later. The model weights
+provided by HiEUM belong to that method and are not ST-DualFreq checkpoints.
 
 ## Training
 
@@ -100,10 +115,10 @@ still require the native extensions even for their original script's `--help`.
 
 ## Attribution and licensing
 
-The original DSFNet README and its figures are preserved in
-[docs/upstream](docs/upstream/README_DSFNet.md). See
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for inherited components.
-A repository-wide license has not been assigned: confirm upstream redistribution
-terms and the authors' agreement before public release. Existing component
-license notices are retained. No checkpoint download, project homepage, or final
-citation is advertised until those release details are confirmed.
+This implementation builds on
+[DSFNet](https://github.com/ChaoXiao12/Moving-object-detection-DSFNet), with dataset
+resources obtained through
+[HiEUM](https://github.com/ChaoXiao12/Moving-object-detection-in-satellite-videos-HiEUM).
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for inherited components and
+retained license notices. A repository-wide license has not yet been assigned;
+existing third-party terms remain applicable.

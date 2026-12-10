@@ -1,6 +1,6 @@
 """DLA backbone and deformable feature aggregation inherited through DSFNet.
 
-See THIRD_PARTY_NOTICES.md and docs/upstream/README_DSFNet.md for provenance.
+See THIRD_PARTY_NOTICES.md for the original DSFNet project and provenance.
 The existing local DLA pretraining-weight loading behavior is preserved.
 """
 import os

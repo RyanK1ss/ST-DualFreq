@@ -5,8 +5,6 @@ from .checkpoint import load_model, save_model
 _MODEL_FACTORY = {
     'ST_DualFreq': ('lib.models.st_dualfreq', 'ST_DualFreq'),
     'DSFNet_with_Static': ('lib.models.st_dualfreq', 'ST_DualFreq'),
-    'DSFNet': ('lib.models.DSFNet', 'DSFNet'),
-    'DSFNet_with_Dynamic': ('lib.models.DSFNet_with_Dynamic', 'DSFNet_with_Dynamic'),
 }
 
 

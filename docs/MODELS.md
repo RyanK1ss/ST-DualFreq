@@ -11,12 +11,17 @@
 | `lib/models/backbones/dla.py` | Inherited DLA backbone and deformable feature aggregation |
 | `lib/models/checkpoint.py` | Shared checkpoint load/save helpers |
 | `lib/models/stNet.py` | Lazy model registry used by training/inference |
-| `lib/models/DSFNet_with_Static.py`, `SpecMotion.py` | Historical import compatibility |
 
-`--model_name ST_DualFreq` is the default. `DSFNet_with_Static` remains an alias.
-`DSFNet` selects the inherited baseline; its implementation was not refactored.
-The inherited dynamic variant remains registered. Other experimental model files
-remain for traceability and are not the maintained ST-DualFreq entry point.
+`--model_name ST_DualFreq` is the default. `--model_name DSFNet_with_Static`
+is a legacy factory alias for the same implementation. The legacy name does
+not require a separate `DSFNet_with_Static.py` file. Old direct imports from
+`lib.models.DSFNet_with_Static` or `lib.models.SpecMotion` are not provided in
+this release; use the canonical files listed above.
+
+The maintained model registry contains only these two names. Baseline DSFNet
+and its dynamic variant are not bundled; consult the
+[original DSFNet project](https://github.com/ChaoXiao12/Moving-object-detection-DSFNet)
+for baseline code.
 The backbone and two-stream detector derive from DSFNet; project naming does not
 change that provenance (see `THIRD_PARTY_NOTICES.md`).
 
@@ -74,7 +79,12 @@ Moving Python classes to new files does not change parameter keys. The old
 This compatibility is for the existing state_dict checkpoint workflow; no
 conversion of arbitrary external serialized objects has been performed.
 
-Record the dataset/split manifests, commit, supervision variant, seed, class
-mapping, checkpoint-selection rule and evaluation command when publishing
-weights. No final ST-DualFreq checkpoint has been verified or linked yet. DSFNet
-weights linked in the preserved upstream README are upstream assets.
+## Pretrained ST-DualFreq weights
+
+Trained ST-DualFreq weights will be released in this repository at a later date.
+No ST-DualFreq detector checkpoint is currently included or linked. Weights from
+DSFNet or HiEUM are assets for those methods, not ST-DualFreq checkpoints.
+
+When the weights are released, their dataset, class mapping, training
+configuration and evaluation commands will be documented alongside the download
+links.

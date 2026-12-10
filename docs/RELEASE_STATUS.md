@@ -1,7 +1,12 @@
 # Snapshot status
 
-This directory was organized locally on 2026-12-10. No GitHub publication,
-training run, checkpoint conversion or dataset redistribution was performed.
+The implementation is publicly available at
+[RyanK1ss/ST-DualFreq](https://github.com/RyanK1ss/ST-DualFreq).
+The code was organized on 2026-12-10. Trained ST-DualFreq weights will be released
+in this repository later; no detector checkpoint is currently included or linked.
+Dataset downloads are provided through the
+[HiEUM project](https://github.com/ChaoXiao12/Moving-object-detection-in-satellite-videos-HiEUM);
+see [dataset documentation](DATASETS.md).
 
 ## Preserved implementation
 
@@ -16,15 +21,18 @@ training run, checkpoint conversion or dataset redistribution was performed.
 ## Organization and portability changes
 
 - Added documentation, dependency lists, ignored paths and third-party notices.
-- Preserved the DSFNet README separately; grouped experimental root scripts in
-  `tools/legacy` and Windows DCNv2 sources in `third_party/DCNv2_windows`.
+- Linked the original DSFNet project for attribution and baseline code; grouped
+  experimental root scripts in `tools/legacy` and Windows DCNv2 sources in
+  `third_party/DCNv2_windows`.
 - Made `ST_DualFreq` the canonical model entry/default; kept `DSFNet_with_Static`
   as a legacy alias. Its default output-folder name now follows `ST_DualFreq`.
 - Split HFP, TSG, TDC, inherited DLA support and shared checkpoint I/O into
-  dedicated files. Kept historical module attributes/state_dict keys and import
-  paths; removed dead commented implementations from maintained core files.
+  dedicated files. Kept historical module attributes/state_dict keys and the
+  legacy model-name alias; removed dead commented implementations from maintained
+  core files. The supported import paths are listed in `MODELS.md`.
 - Model registry imports only the selected model; profiling no longer runs from
-  `stNet.py`. Loss/dataset code and inherited baseline code remain untouched.
+  `stNet.py`. Loss and dataset code were not changed by the network refactor.
+  Registry entries for baseline files absent from this release were removed.
 - Removed dataset import-time command-line parsing and output-directory creation.
 - Fixed boolean parsing (`--show_results false`), normalized data roots and used
   recursive parent-directory creation.
@@ -35,20 +43,22 @@ training run, checkpoint conversion or dataset redistribution was performed.
   sequence IDs. The VISO wrapper fixes score/row masking, documented separately.
 - Kept IDE files, machine-specific binaries/builds, the Windows ZIP, generated
   example plots, empty placeholders and syntax-invalid `viz_pr.py` outside the
-  release tree in the external local backup. Other experimental library modules
-  remain for traceability and are not all supported entry points.
+  release tree in the external local backup. Archived scripts in `tools/legacy`
+  are not maintained training or inference entry points.
 
 ## Needed before advertising full paper reproducibility
 
 1. Confirm the intended per-dataset supervision settings and identify matching final checkpoints.
-2. Confirm exact data provenance and train/validation/test sequence manifests,
-   including the role of the split named `test` during checkpoint selection.
+2. Document exact train/validation/test sequence manifests for the HiEUM-provided
+   resources, including the role of the split named `test` during checkpoint
+   selection.
 3. Check existing predictions against the documented evaluation conventions,
    including the VISO masking correction and SatMTB rounded-score behavior.
 4. Validate DCNv2/NMS compilation in a clean environment and run one real inference
    plus one training smoke check after the final server code is synchronized.
 5. Confirm upstream redistribution terms, all authors' agreement and a suitable
-   license for the new contributions; add verified paper/project/checkpoint links.
+   license for the new contributions; add the paper citation and checkpoint links
+   when available.
 
 No final checkpoint or numerical result is claimed by this cleaned snapshot.
 
