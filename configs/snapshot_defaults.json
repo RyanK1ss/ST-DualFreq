@@ -1,0 +1,27 @@
+{
+  "description": "Defaults inspected in the supplied development snapshot; documentation only, not a config loader or final paper recipe.",
+  "model_name": "ST_DualFreq",
+  "model_alias": "DSFNet_with_Static",
+  "lr": 0.000125,
+  "lr_step": [
+    30,
+    45
+  ],
+  "num_epochs": 55,
+  "batch_size": 2,
+  "seed": 317,
+  "seqLen": 5,
+  "K": 256,
+  "gpus": "0",
+  "loss_snapshot": "weighted focal (positive term x1.5) + L1 size/offset",
+  "satmtb_categories": {
+    "0": "car",
+    "1": "airplane",
+    "2": "ship"
+  },
+  "target_radius": {
+    "viso_training": "max(int(IoU radius), int(-6.18*ln(0.6))) with floor 0; NWD-derived floor is 3",
+    "satmtb_training": "max(0, int(IoU radius))",
+    "viso_inference_loader": "max(0, int(IoU radius)); not used to decode predictions"
+  }
+}
